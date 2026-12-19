@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek Pahala Sidoarjo - Layanan Farmasi Terpercaya</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: fadeSlideUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-800">
+
+    <!-- ==================== 1. HEADER / NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Nama Apotek -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 group-hover:bg-emerald-700 transition-colors">
+                        <i data-lucide="plus" class="w-6 h-6 stroke-[3]"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold text-slate-900 tracking-tight leading-none">Apotek Pahala</span>
+                        <span class="block text-xs font-medium text-emerald-700 mt-0.5">Sidoarjo</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#beranda" class="hover:text-emerald-600 transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-emerald-600 transition-colors">Layanan</a>
+                    <a href="#jam-buka" class="hover:text-emerald-600 transition-colors">Jam Buka</a>
+                    <a href="#lokasi" class="hover:text-emerald-600 transition-colors">Lokasi</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20menanyakan%20ketersediaan%20obat." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Chat WhatsApp</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Beranda</a>
+            <a href="#layanan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Layanan</a>
+            <a href="#jam-buka" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Jam Buka</a>
+            <a href="#lokasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Lokasi</a>
+            <div class="pt-2 border-t border-slate-100">
+                <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20menanyakan%20ketersediaan%20obat." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp 0811-3148-485</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION ==================== -->
+        <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-emerald-50/80 via-white to-slate-50 pt-12 pb-16 sm:pt-20 sm:pb-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Kolom Teks Utama -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <!-- Badge Status Buka/Tutup Real-Time (WIB) -->
+                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm mb-6">
+                            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span id="status-text" class="text-xs sm:text-sm font-bold text-slate-700">Memuat status operasional...</span>
+                            <span class="text-xs text-slate-400 border-l border-slate-200 pl-2.5" id="wib-clock">--:-- WIB</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Layanan Farmasi <span class="text-emerald-600">Terpercaya</span> untuk Kesehatan Keluarga Anda
+                        </h1>
+
+                        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Apotek Pahala Sidoarjo menyediakan obat resep dan non-resep asli, vitamin, suplemen, serta alat kesehatan dengan pelayanan ramah dan cepat setiap hari.
+                        </p>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5">
+                            <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20obat." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-md shadow-emerald-600/20 transition-all active:scale-[0.98]">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                <span>Chat WhatsApp</span>
+                            </a>
+                            <a href="#lokasi" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold border border-slate-300 shadow-sm transition-all active:scale-[0.98]">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600"></i>
+                                <span>Lihat Lokasi</span>
+                            </a>
+                        </div>
+
+                        <!-- Info Singkat di Bawah Tombol -->
+                        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-sm text-slate-600">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Produk Asli & Terdaftar BPOM</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Buka Setiap Hari (06:30 – 21:30 WIB)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kartu Visual Ringkas -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-6 sm:p-8 relative">
+                            <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
+                                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-plus" class="w-8 h-8"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-lg font-bold text-slate-900">Apotek Pahala</h2>
+                                    <p class="text-sm text-slate-500">Pelayanan Ramah & Profesional</p>
+                                </div>
+                            </div>
+
+                            <div class="py-6 space-y-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-slate-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-xs font-medium">WhatsApp Konsultasi & Pesan</p>
+                                        <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20menanyakan%20ketersediaan%20obat." target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 hover:text-emerald-600 text-base">0811-3148-485</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-slate-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-xs font-medium">Telepon Apotek</p>
+                                        <a href="tel:+62317878880" class="font-bold text-slate-900 hover:text-emerald-600 text-base">(031) 7878880</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-slate-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-slate-500 text-xs font-medium">Lokasi</p>
+                                        <p class="font-semibold text-slate-800">Taman / Sepanjang, Kab. Sidoarjo, Jawa Timur</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20menanyakan%20ketersediaan%20obat." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold text-sm transition-colors">
+                                <span>Tanya Ketersediaan Obat Sekarang</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. KEUNGGULAN & LAYANAN ==================== -->
+        <section id="layanan" class="py-16 sm:py-20 bg-white border-y border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Layanan Kami</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kebutuhan Kesehatan Lengkap dalam Satu Tempat</h2>
+                    <p class="mt-3 text-slate-600">Kami berkomitmen memberikan pelayanan farmasi yang aman, jelas, dan mudah dijangkau masyarakat Sidoarjo.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Kartu 1 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center mb-4 shadow-sm group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
+                            <i data-lucide="pill" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Obat Resep & Non-Resep</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Penebusan resep dokter maupun obat bebas terjamin keasliannya dengan penyimpanan sesuai standar.</p>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center mb-4 shadow-sm group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
+                            <i data-lucide="user-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Konsultasi Apoteker</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Informasi aturan pakai, dosis, serta saran penggunaan obat yang tepat dari tenaga kefarmasian kami.</p>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center mb-4 shadow-sm group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Alat Kesehatan & Vitamin</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Tersedia multivitamin, suplemen daya tahan tubuh, P3K, masker, termometer, dan alat cek kesehatan.</p>
+                    </div>
+
+                    <!-- Kartu 4 -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center mb-4 shadow-sm group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-colors">
+                            <i data-lucide="message-square-text" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Pesan via WhatsApp</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Cek ketersediaan stok obat atau siapkan pesanan lebih praktis langsung lewat WhatsApp sebelum datang.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. JADWAL OPERASIONAL ==================== -->
+        <section id="jam-buka" class="py-16 sm:py-20 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">Jadwal Operasional</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Buka Setiap Hari (WIB)</h2>
+                    <p class="mt-2 text-slate-600">Hari ini otomatis disorot berdasarkan waktu Indonesia Barat (UTC+7).</p>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <ul id="schedule-list" class="divide-y divide-slate-100">
+                        <!-- Diisi otomatis oleh JavaScript dengan highlight hari ini -->
+                    </ul>
+                </div>
+
+                <!-- Catatan -->
+                <div class="mt-6 rounded-2xl bg-emerald-50/80 border border-emerald-200/70 px-5 py-4 flex items-start gap-3 text-sm text-slate-700">
+                    <i data-lucide="info" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <p>
+                        Untuk memastikan ketersediaan obat resep atau merek tertentu sebelum berkunjung, silakan hubungi kami melalui WhatsApp di
+                        <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20menanyakan%20ketersediaan%20obat." target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">0811-3148-485</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. LOKASI & KONTAK ==================== -->
+        <section id="lokasi" class="py-16 sm:py-20 bg-white border-t border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">Lokasi & Kontak</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kunjungi atau Hubungi Apotek Pahala</h2>
+                    <p class="mt-2 text-slate-600">Temukan lokasi kami dengan mudah di Google Maps atau hubungi langsung lewat WhatsApp.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Kolom Kartu Kontak & Alamat -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <!-- Kartu WhatsApp -->
+                        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900">WhatsApp</h3>
+                                    <p class="text-xs text-slate-500">Tanya Stok, Resep & Konsultasi</p>
+                                </div>
+                            </div>
+
+                            <p id="wa-number-text" class="text-2xl font-extrabold text-slate-900 tracking-tight mb-4">0811-3148-485</p>
+
+                            <div class="flex flex-wrap gap-2.5">
+                                <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20obat." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-colors active:scale-95">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Chat Sekarang</span>
+                                </a>
+                                <button id="copy-wa-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-sm font-semibold border border-slate-300 transition-colors active:scale-95">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>Salin Nomor</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Alamat -->
+                        <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900">Alamat Lengkap</h3>
+                                        <p class="text-xs text-slate-500">Kabupaten Sidoarjo, Jawa Timur</p>
+                                    </div>
+                                </div>
+
+                                <p id="full-address" class="text-slate-700 font-medium leading-relaxed mb-5">
+                                    Apotek Pahala, Jl. Raya Geluran / Taman, Kec. Taman, Kabupaten Sidoarjo, Jawa Timur 61257
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2.5">
+                                <button id="copy-address-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-sm font-semibold border border-slate-300 transition-colors active:scale-95">
+                                    <i data-lucide="copy" class="w-4 h-4 text-emerald-600"></i>
+                                    <span>Salin Alamat</span>
+                                </button>
+                                <a href="https://maps.app.goo.gl/BpvLHPj1gNkjfzLZ7" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors active:scale-95">
+                                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                                    <span>Buka Maps</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Peta Google Maps Embed -->
+                    <div class="lg:col-span-7">
+                        <div class="w-full h-[360px] sm:h-[440px] lg:h-full rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+                            <iframe
+                                title="Peta Lokasi Apotek Pahala Sidoarjo"
+                                src="https://maps.google.com/maps?q=Apotek%20Pahala%20Sidoarjo&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 6. FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
+                            <i data-lucide="plus" class="w-5 h-5 stroke-[3]"></i>
+                        </div>
+                        <span class="text-lg font-extrabold text-white">Apotek Pahala</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Layanan farmasi terpercaya di Sidoarjo untuk kebutuhan obat resep, non-resep, vitamin, dan alat kesehatan keluarga Anda.
+                    </p>
+                </div>
+
+                <div class="text-sm space-y-2.5">
+                    <p class="font-bold text-white mb-3">Navigasi</p>
+                    <p><a href="#beranda" class="hover:text-emerald-400 transition-colors">Beranda</a></p>
+                    <p><a href="#layanan" class="hover:text-emerald-400 transition-colors">Layanan Kami</a></p>
+                    <p><a href="#jam-buka" class="hover:text-emerald-400 transition-colors">Jadwal Operasional</a></p>
+                    <p><a href="#lokasi" class="hover:text-emerald-400 transition-colors">Lokasi & Kontak</a></p>
+                </div>
+
+                <div class="text-sm space-y-2.5">
+                    <p class="font-bold text-white mb-3">Hubungi Kami</p>
+                    <p>
+                        <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20obat." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-semibold">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WA: 0811-3148-485</span>
+                        </a>
+                    </p>
+                    <p class="text-slate-400">Telp: (031) 7878880</p>
+                    <p class="text-slate-400">Buka Setiap Hari: 06:30 – 21:30 WIB</p>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; <span id="current-year">2026</span> Apotek Pahala Sidoarjo. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2.5 border border-slate-700 whitespace-nowrap">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toast-message">Berhasil disalin!</span>
+    </div>
+
+    <!-- ==================== 7. FLOATING ACTION BUTTON WHATSAPP ==================== -->
+    <a href="https://wa.me/628113148485?text=Halo%20Apotek%20Pahala%2C%20saya%20ingin%20konsultasi%20atau%20memesan%20obat." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Apotek Pahala" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-lg shadow-emerald-900/25 transition-all hover:scale-105 active:scale-95">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline text-sm font-semibold pr-1">Chat WhatsApp</span>
+    </a>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Tahun otomatis di footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Status Buka/Tutup Real-time & Highlight Jadwal berdasarkan WIB (UTC+7)
+        const OPEN_HOUR = 6;
+        const OPEN_MINUTE = 30;
+        const CLOSE_HOUR = 21;
+        const CLOSE_MINUTE = 30;
+
+        const daysList = [
+            { dayIndex: 1, name: 'Senin', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 2, name: 'Selasa', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 3, name: 'Rabu', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 4, name: 'Kamis', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 5, name: 'Jumat', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 6, name: 'Sabtu', hours: '06:30 – 21:30 WIB' },
+            { dayIndex: 0, name: 'Minggu', hours: '06:30 – 21:30 WIB' },
+        ];
+
+        function getWibDate() {
+            const now = new Date();
+            const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utcMs + (7 * 60 * 60 * 1000)); // UTC+7 (WIB)
+        }
+
+        function updateOperationalStatus() {
+            const wib = getWibDate();
+            const currentHour = wib.getHours();
+            const currentMinute = wib.getMinutes();
+            const currentDay = wib.getDay();
+
+            const totalMinutes = currentHour * 60 + currentMinute;
+            const openMinutes = OPEN_HOUR * 60 + OPEN_MINUTE;
+            const closeMinutes = CLOSE_HOUR * 60 + CLOSE_MINUTE;
+            const isOpen = totalMinutes >= openMinutes && totalMinutes < closeMinutes;
+
+            const pad = n => String(n).padStart(2, '0');
+            document.getElementById('wib-clock').textContent = `${pad(currentHour)}:${pad(currentMinute)} WIB`;
+
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+
+            if (isOpen) {
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+                statusText.textContent = 'Buka Sekarang';
+                statusText.className = 'text-xs sm:text-sm font-bold text-emerald-700';
+            } else {
+                statusDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                statusText.textContent = 'Tutup Sementara • Buka 06:30 WIB';
+                statusText.className = 'text-xs sm:text-sm font-bold text-rose-600';
+            }
+
+            // Render daftar jadwal dengan highlight hari ini
+            const scheduleList = document.getElementById('schedule-list');
+            scheduleList.innerHTML = daysList.map(item => {
+                const isToday = item.dayIndex === currentDay;
+                return `
+                    <li class="flex items-center justify-between px-5 sm:px-7 py-4 ${isToday ? 'bg-emerald-50/90' : 'hover:bg-slate-50'} transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold ${isToday ? 'text-emerald-800' : 'text-slate-700'}">${item.name}</span>
+                            ${isToday ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">Hari Ini</span>' : ''}
+                        </div>
+                        <span class="text-sm font-semibold ${isToday ? 'text-emerald-700' : 'text-slate-500'}">${item.hours}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        updateOperationalStatus();
+        setInterval(updateOperationalStatus, 30000);
+
+        // 3. Fungsi Salin Teks & Toast Notifikasi (kompatibel di iframe)
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimeout;
+
+        function showToast(message) {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden', 'toast-show');
+            void toast.offsetWidth; // trigger reflow
+            toast.classList.add('toast-show');
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        function copyTextToClipboard(text, successMessage) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.setAttribute('readonly', '');
+            tempInput.style.position = 'absolute';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        document.getElementById('copy-wa-btn').addEventListener('click', () => {
+            copyTextToClipboard('08113148485', 'Nomor WhatsApp 0811-3148-485 berhasil disalin!');
+        });
+
+        document.getElementById('copy-address-btn').addEventListener('click', () => {
+            const address = document.getElementById('full-address').innerText.trim();
+            copyTextToClipboard(address, 'Alamat berhasil disalin ke papan klip!');
+        });
+    </script>
+</body>
+</html>
